@@ -1,0 +1,25 @@
+# Only the handcrafted fixture lives in Git
+data/*
+!data/demo/
+!data/demo/*.csv
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+outputs/
+*.db
+*.sqlite*
+*.zip
+*.pbix
+*.pbit
+*.abf
+*.parquet
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+kaggle.json
+*.pem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

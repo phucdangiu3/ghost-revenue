@@ -1,0 +1,39 @@
+// Create one measure at a time. Import audit.csv as audit.
+// All amount fields are whole-number centavos, and in_scope is a whole number.
+// Use KEEPFILTERS so a user's exclusions cannot expand the selection.
+
+Eligible Orders =
+COALESCE(CALCULATE(COUNTROWS('audit'), KEEPFILTERS('audit'[in_scope] = 1)), 0)
+
+Recorded BRL =
+DIVIDE(CALCULATE(SUM('audit'[paid_cents]), KEEPFILTERS('audit'[in_scope] = 1)), 100)
+
+Naive BRL =
+DIVIDE(CALCULATE(SUM('audit'[naive_cents]), KEEPFILTERS('audit'[in_scope] = 1)), 100)
+
+Expected BRL =
+DIVIDE(CALCULATE(SUM('audit'[expected_cents]), KEEPFILTERS('audit'[in_scope] = 1)), 100)
+
+Inflation BRL =
+[Naive BRL] - [Recorded BRL]
+
+Inflation % =
+DIVIDE([Inflation BRL], [Recorded BRL])
+
+Affected Orders =
+COALESCE(CALCULATE([Eligible Orders], KEEPFILTERS('audit'[inflation_cents] > 0)), 0)
+
+Mismatched Orders =
+COALESCE(CALCULATE([Eligible Orders], KEEPFILTERS('audit'[abs_gap_cents] > 0)), 0)
+
+Mismatch % =
+DIVIDE([Mismatched Orders], [Eligible Orders])
+
+Net Gap BRL =
+DIVIDE(CALCULATE(SUM('audit'[gap_cents]), KEEPFILTERS('audit'[in_scope] = 1)), 100)
+
+Absolute Gap BRL =
+DIVIDE(CALCULATE(SUM('audit'[abs_gap_cents]), KEEPFILTERS('audit'[in_scope] = 1)), 100)
+
+Excluded Orders =
+COALESCE(CALCULATE(COUNTROWS('audit'), KEEPFILTERS('audit'[in_scope] = 0)), 0)

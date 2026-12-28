@@ -1,0 +1,9 @@
+order_id,order_status,order_purchase_timestamp
+D001,delivered,2018-01-05 09:00:00
+D002,delivered,2018-01-07 08:00:00
+D003,delivered,2018-01-10 07:00:00
+D004,delivered,2018-02-14 13:00:00
+D005,delivered,2018-02-18 14:00:00
+D006,canceled,2018-02-20 15:00:00
+D007,delivered,2018-02-22 16:00:00
+D008,delivered,2018-02-25 17:00:00
