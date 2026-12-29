@@ -17,6 +17,7 @@ outputs/
 __pycache__/
 *.py[cod]
 .env*
+!/.env.example
 kaggle.json
 *.pem
 .vscode/
