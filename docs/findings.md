@@ -2,7 +2,7 @@
 
 **Joining line items directly to payments inflated the simulated payment total by BRL 4,353,698.67 (28.23%).** Just 442 orders with five or more item lines accounted for 33.29% of the excess. This is the effect of a query constructed for this project. It does not establish an accounting error or a financial loss at Olist.
 
-**Verification status** — The saved pandas notebook passed its internal checks. The item-count groups reconcile to the overall totals. Independent validation against the project's SQLite pipeline is pending.
+**Verification.** PostgreSQL and an independent SQLite calculation agreed on 16 fields across 99,441 orders, 10 KPIs, 22 monthly summaries and five item groups. The [quality checks](../scripts/check_quality.py) rebuild the reference from the original orders, items and payments CSVs. The [business queries](../sql/postgresql/07_business_analysis.sql) use the same eligibility rules.
 
 ## 1. Which orders entered the comparison?
 
@@ -41,6 +41,19 @@ For an order with *m* item lines and *n* payments, joining on order ID creates *
 
 Two-line orders contributed the largest total excess. Orders with five or more lines represented only 0.46% of eligible orders but contributed almost as much excess as the entire two-line group. Include both groups in regression tests.
 
+### Which orders deserve regression tests?
+
+Query 3 separates the effect of item lines from the effect of payment entries.
+
+| Item lines | Payment entries | Orders | Simulated excess (BRL) |
+|---|---|---:|---:|
+| 1 | 1 | 84,242 | 0.00 |
+| 1 | 2 or more | 2,601 | 0.00 |
+| 2 or more | 1 | 9,360 | 4,253,850.50 |
+| 2 or more | 2 or more | 274 | 99,848.17 |
+
+One payment can be counted many times when an order has several item lines. Even a large number of payments creates no overstatement of the payment total if there is only one item line.
+
 **Control for the data team.** Aggregate items and payments separately by order ID before joining them to orders. Check the final row count against the order count and reconcile the payment total to an independent sum. Using `SUM(DISTINCT payment_value)` can drop valid payments of equal value.
 
 ## 3. Do recorded payments agree with item prices plus freight?
@@ -57,7 +70,19 @@ Positive and negative differences partially offset each other. From the two tota
 
 **Follow-up for finance.** Review the largest absolute differences and the delivered order missing a payment. Request settlement, adjustment and refund records before assigning a cause. The join effect and the payment gaps answer different questions and should never be added together.
 
-## 4. Data quality and reproducibility
+### How much would an inflation-only review miss?
+
+Query 7 separates the two flags. Of 569 orders with a gap, 337 also have join inflation. The remaining 232 account for BRL 2,600.78 of the BRL 3,233.00 in absolute differences (80.44%). Sort the full set of 569 by absolute gap before reviewing individual orders.
+
+## 4. Where is the simulated overstatement concentrated?
+
+| Slice | Result | Interpretation |
+|---|---|---|
+| Purchase month (Q04) | November 2017 had the largest excess at BRL 395,154.64 | The overstatement for that month was 34.26% of recorded payments. |
+| Customer state (Q05) | São Paulo accounted for 37.53% of the total excess | Its own rate was 28.31%, close to 28.23% overall. A large contribution alone does not imply a regional problem. |
+| Ranked orders (Q06) | 3,510 of 9,634 affected orders accounted for at least 80% of the excess | If review capacity is limited, sort by excess and investigate the largest values first. |
+
+## 5. Data quality and reproducibility
 
 - All nine tables matched their reference dimensions. The tested keys of the three core tables had no blanks or duplicates. Every item and payment mapped to an existing order.
 - Geolocation contained 261,831 repeated rows beyond first occurrences. A postal prefix can also have several distinct coordinates. Define a single representative location per prefix before using it in an order-level report.
