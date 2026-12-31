@@ -1,0 +1,407 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "audit",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_state",
+            "dataType": "string",
+            "sourceColumn": "customer_state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reason",
+            "dataType": "string",
+            "sourceColumn": "reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Item Group",
+            "dataType": "string",
+            "sourceColumn": "Item Group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Line count",
+            "dataType": "string",
+            "sourceColumn": "Line count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Payment Group",
+            "dataType": "string",
+            "sourceColumn": "Payment Group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Join effect",
+            "dataType": "string",
+            "sourceColumn": "Join effect",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "purchase_date",
+            "dataType": "dateTime",
+            "sourceColumn": "purchase_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "purchase_month",
+            "dataType": "dateTime",
+            "sourceColumn": "purchase_month",
+            "summarizeBy": "none",
+            "formatString": "MMM yyyy"
+          },
+          {
+            "name": "n_items",
+            "dataType": "int64",
+            "sourceColumn": "n_items",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "n_payments",
+            "dataType": "int64",
+            "sourceColumn": "n_payments",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "goods_cents",
+            "dataType": "int64",
+            "sourceColumn": "goods_cents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "freight_cents",
+            "dataType": "int64",
+            "sourceColumn": "freight_cents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "expected_cents",
+            "dataType": "int64",
+            "sourceColumn": "expected_cents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "paid_cents",
+            "dataType": "int64",
+            "sourceColumn": "paid_cents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "joined_rows",
+            "dataType": "int64",
+            "sourceColumn": "joined_rows",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "naive_cents",
+            "dataType": "int64",
+            "sourceColumn": "naive_cents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "in_scope",
+            "dataType": "int64",
+            "sourceColumn": "in_scope",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "inflation_cents",
+            "dataType": "int64",
+            "sourceColumn": "inflation_cents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "gap_cents",
+            "dataType": "int64",
+            "sourceColumn": "gap_cents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "abs_gap_cents",
+            "dataType": "int64",
+            "sourceColumn": "abs_gap_cents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Eligible Orders",
+            "expression": "COALESCE(CALCULATE(COUNTROWS('audit'), KEEPFILTERS('audit'[in_scope] = 1)), 0)",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Recorded BRL",
+            "expression": "DIVIDE(CALCULATE(SUM('audit'[paid_cents]), KEEPFILTERS('audit'[in_scope] = 1)), 100)",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Naive BRL",
+            "expression": "DIVIDE(CALCULATE(SUM('audit'[naive_cents]), KEEPFILTERS('audit'[in_scope] = 1)), 100)",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Expected BRL",
+            "expression": "DIVIDE(CALCULATE(SUM('audit'[expected_cents]), KEEPFILTERS('audit'[in_scope] = 1)), 100)",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Inflation BRL",
+            "expression": "[Naive BRL] - [Recorded BRL]",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Inflation %",
+            "expression": "DIVIDE([Inflation BRL], [Recorded BRL])",
+            "displayFolder": "Reconciliation",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Affected Orders",
+            "expression": "COALESCE(CALCULATE([Eligible Orders], KEEPFILTERS('audit'[inflation_cents] > 0)), 0)",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Mismatched Orders",
+            "expression": "COALESCE(CALCULATE([Eligible Orders], KEEPFILTERS('audit'[abs_gap_cents] > 0)), 0)",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Mismatch %",
+            "expression": "DIVIDE([Mismatched Orders], [Eligible Orders])",
+            "displayFolder": "Reconciliation",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Net Gap BRL",
+            "expression": "DIVIDE(CALCULATE(SUM('audit'[gap_cents]), KEEPFILTERS('audit'[in_scope] = 1)), 100)",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Absolute Gap BRL",
+            "expression": "DIVIDE(CALCULATE(SUM('audit'[abs_gap_cents]), KEEPFILTERS('audit'[in_scope] = 1)), 100)",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Excluded Orders",
+            "expression": "COALESCE(CALCULATE(COUNTROWS('audit'), KEEPFILTERS('audit'[in_scope] = 0)), 0)",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Orders in scope",
+            "expression": "CALCULATE(COUNTROWS('audit'), KEEPFILTERS('audit'[in_scope] = 1))",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Inflated subset",
+            "expression": "IF([Orders in scope] > 0, [Affected Orders])",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Order count",
+            "expression": "COUNTROWS('audit')",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Top states BRL",
+            "expression": "VAR StateKey = SELECTEDVALUE('audit'[customer_state])\nVAR Winners = TOPN(5, ALLSELECTED('audit'[customer_state]), [Inflation BRL], DESC, 'audit'[customer_state], ASC)\nRETURN IF(CONTAINS(Winners, 'audit'[customer_state], StateKey), [Inflation BRL])",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Affected %",
+            "expression": "DIVIDE([Affected Orders], [Eligible Orders])",
+            "displayFolder": "Reconciliation",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Cases with gap",
+            "expression": "CALCULATE(COUNTROWS('audit'), KEEPFILTERS('audit'[in_scope] = 1), KEEPFILTERS('audit'[abs_gap_cents] > 0))",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Review gap BRL",
+            "expression": "IF([Cases with gap] > 0, [Net Gap BRL])",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Review amount BRL",
+            "expression": "IF([Cases with gap] > 0, [Absolute Gap BRL])",
+            "displayFolder": "Reconciliation",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Focus ID",
+            "expression": "IF(HASONEVALUE('audit'[order_id]), SELECTEDVALUE('audit'[order_id]), IF(NOT ISFILTERED('audit'[order_id]), \"28e418b320f6b759b6aea79734f165e5\"))",
+            "displayFolder": "Order detail"
+          },
+          {
+            "name": "Order Item lines",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(SELECTEDVALUE('audit'[n_items]), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Order Payment entries",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(SELECTEDVALUE('audit'[n_payments]), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Order Joined rows",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(SELECTEDVALUE('audit'[joined_rows]), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Order Goods",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(DIVIDE(SELECTEDVALUE('audit'[goods_cents]),100), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Order Freight",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(DIVIDE(SELECTEDVALUE('audit'[freight_cents]),100), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Order Expected",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(DIVIDE(SELECTEDVALUE('audit'[expected_cents]),100), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Order Recorded",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(DIVIDE(SELECTEDVALUE('audit'[paid_cents]),100), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Order Direct join",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(DIVIDE(SELECTEDVALUE('audit'[naive_cents]),100), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Order Excess",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(DIVIDE(SELECTEDVALUE('audit'[inflation_cents]),100), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Order Signed gap",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(DIVIDE(SELECTEDVALUE('audit'[gap_cents]),100), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Order Reason",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(SELECTEDVALUE('audit'[reason]), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail"
+          },
+          {
+            "name": "Order State",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(SELECTEDVALUE('audit'[customer_state]), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail"
+          },
+          {
+            "name": "Order Status",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(SELECTEDVALUE('audit'[order_status]), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail"
+          },
+          {
+            "name": "Order Purchase date",
+            "expression": "VAR OrderKey = [Focus ID]\nRETURN IF(NOT ISBLANK(OrderKey), CALCULATE(SELECTEDVALUE('audit'[purchase_date]), 'audit'[order_id] = OrderKey))",
+            "displayFolder": "Order detail",
+            "formatString": "yyyy-MM-dd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "audit",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"127.0.0.1:5432\", \"ghost_revenue\", [CreateNavigationProperties=false]),",
+                "    Orders = Source{[Schema=\"mart\",Item=\"order_reconciliation\"]}[Data],",
+                "    Types = Table.TransformColumnTypes(Orders, {{\"order_id\", type text}, {\"order_status\", type text}, {\"customer_state\", type text}, {\"reason\", type text}, {\"purchase_date\", type date}, {\"purchase_month\", type date}, {\"n_items\", Int64.Type}, {\"n_payments\", Int64.Type}, {\"goods_cents\", Int64.Type}, {\"freight_cents\", Int64.Type}, {\"expected_cents\", Int64.Type}, {\"paid_cents\", Int64.Type}, {\"joined_rows\", Int64.Type}, {\"naive_cents\", Int64.Type}, {\"in_scope\", Int64.Type}, {\"inflation_cents\", Int64.Type}, {\"gap_cents\", Int64.Type}, {\"abs_gap_cents\", Int64.Type}}),",
+                "    Items = Table.AddColumn(Types, \"Item Group\", each if [n_items] >= 5 then \"5+\" else Text.From([n_items]), type text),",
+                "    Lines = Table.AddColumn(Items, \"Line count\", each if [n_items] >= 2 then \"2+\" else Text.From([n_items]), type text),",
+                "    Payments = Table.AddColumn(Lines, \"Payment Group\", each if [n_payments] >= 2 then \"2+\" else Text.From([n_payments]), type text),",
+                "    Flag = Table.AddColumn(Payments, \"Join effect\", each if [in_scope] = 0 then \"Excluded\" else if [inflation_cents] > 0 then \"Inflated\" else \"No inflation\", type text),",
+                "    Monthly = Table.AddColumn(Flag, \"Month\", each Date.ToText([purchase_month], \"yyyy-MM\", \"en-US\"), type text)",
+                "in",
+                "    Monthly"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"audit\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
