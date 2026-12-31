@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2056 1210" width="2056" height="1210" role="img" aria-labelledby="title desc">
+<title id="title">Ghost Revenue | PostgreSQL warehouse ERD</title><desc id="desc">Physical schema with all eight tables and seven foreign keys. Each child row has one parent. Primary keys for order items, payments and reviews each use two columns.</desc>
+<defs><marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#244974"/></marker><marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#08786D"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#B14A11"/></marker></defs>
+<rect x="0" y="0" width="2056" height="1210" rx="0" fill="#F4F7FB" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="2056" height="7" rx="0" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<text x="47" y="53" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#08786D" letter-spacing="1.6" text-anchor="start">GHOST REVENUE     /     OLIST</text>
+<text x="2009" y="53" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#49617B" letter-spacing="1.4" text-anchor="end">DATA ARCHITECTURE     /     02</text>
+<text x="47" y="111" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">Warehouse entity relationships</text>
+<text x="47" y="149" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">PostgreSQL  /  warehouse schema     •     4 dimensions     •     4 fact tables     •     7 foreign keys</text>
+<rect x="1071" y="84" width="938" height="84" rx="12" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="1095" y="101" width="17" height="17" rx="4" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<text x="1121" y="116" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">Dimension</text>
+<rect x="1257" y="101" width="17" height="17" rx="4" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<text x="1283" y="116" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">Fact</text>
+<text x="1095" y="149" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="1121" y="149" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">Primary key</text>
+<text x="1257" y="149" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#B14A11" letter-spacing="0" text-anchor="start">FK</text>
+<text x="1283" y="149" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">Foreign key</text>
+<path d="M1440 110H1500" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1455 102v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1462 102v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1512" y="116" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">Exactly one</text>
+<path d="M1440 143H1500" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1500 134L1484 143L1500 152" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1476" cy="143" r="5.5" fill="#FFFFFF" stroke="#244974" stroke-width="2.5"/>
+<text x="1512" y="149" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">Zero or more</text>
+<text x="1690" y="116" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">Multiple PK tags indicate</text>
+<text x="1690" y="148" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">a single composite key.</text>
+<rect x="47" y="209" width="426" height="248" rx="14" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="47" y="209" width="426" height="74" rx="14" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<rect x="47" y="256" width="426" height="27" rx="0" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<text x="64" y="241" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="start">dim_customer</text>
+<text x="64" y="267" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#E2F2FA" letter-spacing="0" text-anchor="start">Customer ID</text>
+<text x="455" y="267" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="end">99,441 rows</text>
+<rect x="48" y="293" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="58" y="313" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="115" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">customer_id</text>
+<text x="458" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="115" y="345" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">customer_unique_id</text>
+<text x="458" y="345" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="115" y="376" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">customer_zip_code_prefix</text>
+<text x="458" y="376" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="115" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">customer_city</text>
+<text x="458" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="115" y="438" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">customer_state</text>
+<text x="458" y="438" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<rect x="47" y="738" width="426" height="310" rx="14" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="47" y="738" width="426" height="74" rx="14" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<rect x="47" y="785" width="426" height="27" rx="0" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<text x="64" y="770" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="start">dim_date</text>
+<text x="64" y="796" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#E2F2FA" letter-spacing="0" text-anchor="start">Calendar day</text>
+<text x="455" y="796" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="end">774 rows</text>
+<rect x="48" y="822" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="58" y="842" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="115" y="843" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">calendar_date</text>
+<text x="458" y="843" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">date</text>
+<text x="115" y="874" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">calendar_year</text>
+<text x="458" y="874" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<text x="115" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">calendar_quarter</text>
+<text x="458" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<text x="115" y="936" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">calendar_month</text>
+<text x="458" y="936" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<text x="115" y="967" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">month_start</text>
+<text x="458" y="967" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">date</text>
+<text x="115" y="998" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">iso_weekday</text>
+<text x="458" y="998" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<text x="115" y="1029" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">is_weekend</text>
+<text x="458" y="1029" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">boolean</text>
+<rect x="559" y="209" width="426" height="434" rx="14" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="559" y="209" width="426" height="74" rx="14" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<rect x="559" y="256" width="426" height="27" rx="0" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<text x="576" y="241" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="start">fact_orders</text>
+<text x="576" y="267" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#E2F2FA" letter-spacing="0" text-anchor="start">Order</text>
+<text x="967" y="267" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="end">99,441 rows</text>
+<rect x="560" y="293" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="570" y="313" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="627" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">order_id</text>
+<text x="970" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<rect x="560" y="324" width="424" height="31" rx="0" fill="#EBF2FB" stroke="none" stroke-width="1.5"/>
+<text x="595" y="344" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#B14A11" letter-spacing="0" text-anchor="start">FK</text>
+<text x="627" y="345" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">customer_id</text>
+<text x="970" y="345" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="627" y="376" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">order_status</text>
+<text x="970" y="376" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<rect x="560" y="386" width="424" height="31" rx="0" fill="#EBF2FB" stroke="none" stroke-width="1.5"/>
+<text x="595" y="406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#B14A11" letter-spacing="0" text-anchor="start">FK</text>
+<text x="627" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">purchase_date</text>
+<text x="970" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">date</text>
+<text x="627" y="438" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">order_purchase_timestamp</text>
+<text x="970" y="438" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">timestamp</text>
+<text x="627" y="469" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">order_approved_at</text>
+<text x="970" y="469" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">timestamp</text>
+<text x="627" y="500" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">order_delivered_carrier_date</text>
+<text x="970" y="500" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">timestamp</text>
+<text x="627" y="531" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">order_delivered_customer_date</text>
+<text x="970" y="531" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">timestamp</text>
+<text x="627" y="562" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">order_estimated_delivery_date</text>
+<text x="970" y="562" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">timestamp</text>
+<text x="627" y="593" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">delivered_without_date</text>
+<text x="970" y="593" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">boolean</text>
+<text x="627" y="624" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">delivery_before_purchase</text>
+<text x="970" y="624" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">boolean</text>
+<rect x="559" y="738" width="426" height="248" rx="14" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="559" y="738" width="426" height="74" rx="14" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<rect x="559" y="785" width="426" height="27" rx="0" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<text x="576" y="770" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="start">fact_payments</text>
+<text x="576" y="796" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#E2F2FA" letter-spacing="0" text-anchor="start">Order × payment sequence</text>
+<text x="967" y="796" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="end">103,886 rows</text>
+<rect x="560" y="822" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="570" y="842" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="595" y="842" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#B14A11" letter-spacing="0" text-anchor="start">FK</text>
+<text x="627" y="843" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">order_id</text>
+<text x="970" y="843" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<rect x="560" y="853" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="570" y="873" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="627" y="874" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">payment_sequential</text>
+<text x="970" y="874" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<text x="627" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">payment_type</text>
+<text x="970" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="627" y="936" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">payment_installments</text>
+<text x="970" y="936" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<text x="627" y="967" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">payment_cents</text>
+<text x="970" y="967" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">bigint</text>
+<rect x="1071" y="209" width="426" height="310" rx="14" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="1071" y="209" width="426" height="74" rx="14" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<rect x="1071" y="256" width="426" height="27" rx="0" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<text x="1088" y="241" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="start">fact_order_items</text>
+<text x="1088" y="267" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#E2F2FA" letter-spacing="0" text-anchor="start">Order × item line</text>
+<text x="1479" y="267" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="end">112,650 rows</text>
+<rect x="1072" y="293" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="1082" y="313" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="1107" y="313" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#B14A11" letter-spacing="0" text-anchor="start">FK</text>
+<text x="1139" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">order_id</text>
+<text x="1482" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<rect x="1072" y="324" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="1082" y="344" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="1139" y="345" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">order_item_id</text>
+<text x="1482" y="345" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<rect x="1072" y="355" width="424" height="31" rx="0" fill="#EBF2FB" stroke="none" stroke-width="1.5"/>
+<text x="1107" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#B14A11" letter-spacing="0" text-anchor="start">FK</text>
+<text x="1139" y="376" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">product_id</text>
+<text x="1482" y="376" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<rect x="1072" y="386" width="424" height="31" rx="0" fill="#EBF2FB" stroke="none" stroke-width="1.5"/>
+<text x="1107" y="406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#B14A11" letter-spacing="0" text-anchor="start">FK</text>
+<text x="1139" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">seller_id</text>
+<text x="1482" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="1139" y="438" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">shipping_limit_date</text>
+<text x="1482" y="438" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">timestamp</text>
+<text x="1139" y="469" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">price_cents</text>
+<text x="1482" y="469" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">bigint</text>
+<text x="1139" y="500" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">freight_cents</text>
+<text x="1482" y="500" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">bigint</text>
+<rect x="1071" y="738" width="426" height="310" rx="14" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="1071" y="738" width="426" height="74" rx="14" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<rect x="1071" y="785" width="426" height="27" rx="0" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<text x="1088" y="770" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="start">fact_reviews</text>
+<text x="1088" y="796" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#E2F2FA" letter-spacing="0" text-anchor="start">Order × review</text>
+<text x="1479" y="796" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="end">99,224 rows</text>
+<rect x="1072" y="822" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="1082" y="842" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="1107" y="842" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#B14A11" letter-spacing="0" text-anchor="start">FK</text>
+<text x="1139" y="843" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">order_id</text>
+<text x="1482" y="843" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<rect x="1072" y="853" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="1082" y="873" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="1139" y="874" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">review_id</text>
+<text x="1482" y="874" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="1139" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">review_score</text>
+<text x="1482" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<text x="1139" y="936" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">review_creation_date</text>
+<text x="1482" y="936" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">timestamp</text>
+<text x="1139" y="967" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">review_answer_timestamp</text>
+<text x="1482" y="967" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">timestamp</text>
+<text x="1139" y="998" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">has_title</text>
+<text x="1482" y="998" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">boolean</text>
+<text x="1139" y="1029" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">has_message</text>
+<text x="1482" y="1029" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">boolean</text>
+<rect x="1583" y="209" width="426" height="465" rx="14" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="1583" y="209" width="426" height="74" rx="14" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<rect x="1583" y="256" width="426" height="27" rx="0" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<text x="1600" y="241" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="start">dim_product</text>
+<text x="1600" y="267" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#E2F2FA" letter-spacing="0" text-anchor="start">Product</text>
+<text x="1991" y="267" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="end">32,951 rows</text>
+<rect x="1584" y="293" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="1594" y="313" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="1651" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">product_id</text>
+<text x="1994" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="1651" y="345" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">product_category_name</text>
+<text x="1994" y="345" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="1651" y="376" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">product_category_name_english</text>
+<text x="1994" y="376" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="1651" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">category_display</text>
+<text x="1994" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="1651" y="438" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">category_status</text>
+<text x="1994" y="438" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="1651" y="469" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">product_name_length</text>
+<text x="1994" y="469" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<text x="1651" y="500" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">product_description_length</text>
+<text x="1994" y="500" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<text x="1651" y="531" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">product_photos_qty</text>
+<text x="1994" y="531" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">integer</text>
+<text x="1651" y="562" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">product_weight_g</text>
+<text x="1994" y="562" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">numeric</text>
+<text x="1651" y="593" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">product_length_cm</text>
+<text x="1994" y="593" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">numeric</text>
+<text x="1651" y="624" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">product_height_cm</text>
+<text x="1994" y="624" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">numeric</text>
+<text x="1651" y="655" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">product_width_cm</text>
+<text x="1994" y="655" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">numeric</text>
+<rect x="1583" y="738" width="426" height="217" rx="14" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="1583" y="738" width="426" height="74" rx="14" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<rect x="1583" y="785" width="426" height="27" rx="0" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<text x="1600" y="770" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="start">dim_seller</text>
+<text x="1600" y="796" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#E2F2FA" letter-spacing="0" text-anchor="start">Seller</text>
+<text x="1991" y="796" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="end">3,095 rows</text>
+<rect x="1584" y="822" width="424" height="31" rx="0" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<text x="1594" y="842" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#08786D" letter-spacing="0" text-anchor="start">PK</text>
+<text x="1651" y="843" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">seller_id</text>
+<text x="1994" y="843" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="1651" y="874" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">seller_zip_code_prefix</text>
+<text x="1994" y="874" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="1651" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">seller_city</text>
+<text x="1994" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<text x="1651" y="936" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#172B4D" letter-spacing="0" text-anchor="start">seller_state</text>
+<text x="1994" y="936" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="end">text</text>
+<path d="M473 308H516.0V339H559" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M483 300v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M490 300v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M559 330L543 339L559 348" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="535" cy="339" r="5.5" fill="#FFFFFF" stroke="#244974" stroke-width="2.5"/>
+<path d="M473 837H516.0V401H559" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M483 829v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M490 829v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M559 392L543 401L559 410" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="535" cy="401" r="5.5" fill="#FFFFFF" stroke="#244974" stroke-width="2.5"/>
+<path d="M985 308H1028.0V308H1071" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M995 300v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1002 300v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1071 299L1055 308L1071 317" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1047" cy="308" r="5.5" fill="#FFFFFF" stroke="#244974" stroke-width="2.5"/>
+<path d="M1583 308H1540.0V370H1497" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1573 300v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1566 300v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1497 361L1513 370L1497 379" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1521" cy="370" r="5.5" fill="#FFFFFF" stroke="#244974" stroke-width="2.5"/>
+<path d="M1583 837H1540.0V401H1497" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1573 829v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1566 829v16" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1497 392L1513 401L1497 410" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1521" cy="401" r="5.5" fill="#FFFFFF" stroke="#244974" stroke-width="2.5"/>
+<path d="M1028 308V837M985 837H1071" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1028" cy="308" r="4.7" fill="#244974" stroke="none" stroke-width="2"/>
+<circle cx="1028" cy="837" r="4.7" fill="#244974" stroke="none" stroke-width="2"/>
+<path d="M985 828L1001 837L985 846" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1009" cy="837" r="5.5" fill="#FFFFFF" stroke="#244974" stroke-width="2.5"/>
+<path d="M1071 828L1055 837L1071 846" fill="none" stroke="#244974" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1047" cy="837" r="5.5" fill="#FFFFFF" stroke="#244974" stroke-width="2.5"/>
+<rect x="47" y="1097" width="1962" height="78" rx="12" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<text x="71" y="1145" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#91ECD8" letter-spacing="1.6" text-anchor="start">JOIN RULE</text>
+<text x="240" y="1145" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#FFFFFF" letter-spacing="0" text-anchor="start">Sum item charges and payments separately by order_id before joining. Otherwise, each item repeats every payment on that order.</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1050" width="1560" height="1050" role="img" aria-labelledby="title desc">
+<title id="title">Ghost Revenue | Payment reconciliation pipeline</title><desc id="desc">Nine Olist files flow through PostgreSQL. SQLite independently recomputes the order audit. Power BI reads the order mart. The GitHub workflow runs unit tests and a demo.</desc>
+<defs><marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#244974"/></marker><marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#08786D"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#B14A11"/></marker></defs>
+<rect x="0" y="0" width="1560" height="1050" rx="0" fill="#F4F7FB" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1560" height="7" rx="0" fill="#08786D" stroke="none" stroke-width="1.5"/>
+<text x="44" y="53" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#08786D" letter-spacing="1.6" text-anchor="start">GHOST REVENUE     /     OLIST</text>
+<text x="1516" y="53" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#49617B" letter-spacing="1.4" text-anchor="end">DATA ARCHITECTURE     /     01</text>
+<text x="44" y="111" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="43" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">Payment reconciliation pipeline</text>
+<text x="44" y="149" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">The pipeline compares recorded payments with a simulated join that counts each payment once per item line.</text>
+<rect x="44" y="181" width="1472" height="68" rx="12" fill="#172B4D" stroke="none" stroke-width="1.5"/>
+<text x="68" y="223" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#8BE3CF" letter-spacing="1.4" text-anchor="start">RUN LOCALLY</text>
+<text x="246" y="224" font-family="Consolas, Liberation Mono, monospace" font-size="22" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="start">python scripts/run_pipeline.py</text>
+<text x="1490" y="224" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#E2ECF5" letter-spacing="0" text-anchor="end">Unit tests   /   CSV checks   /   Pipeline lock   /   Schema setup</text>
+<path d="M378 382h40" fill="none" stroke="#244974" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr0)"/>
+<path d="M758 382h40" fill="none" stroke="#244974" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr0)"/>
+<path d="M1138 382h40" fill="none" stroke="#244974" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr0)"/>
+<rect x="44" y="285" width="332" height="190" rx="15" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="64" y="303" width="46" height="46" rx="11" fill="#EBF2FB" stroke="none" stroke-width="1.5"/>
+<g transform="translate(72 311)">
+<path d="M3 1H19L27 9V29H3Z M19 1V9H27 M8 15H22M8 20H22M8 25H22 M14 15V25" fill="none" stroke="#244974" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="124" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#244974" letter-spacing="1" text-anchor="start">SOURCE</text>
+<text x="65" y="385" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">Olist CSV files</text>
+<text x="65" y="421" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">9 files in data/raw</text>
+<text x="65" y="449" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">1,550,922 source rows</text>
+<rect x="424" y="285" width="332" height="190" rx="15" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="444" y="303" width="46" height="46" rx="11" fill="#EBF2FB" stroke="none" stroke-width="1.5"/>
+<g transform="translate(452 311)">
+<path d="M2 7C2 0 28 0 28 7V23C28 30 2 30 2 23Z M2 7C2 14 28 14 28 7 M2 15C2 22 28 22 28 15" fill="none" stroke="#244974" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="504" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#244974" letter-spacing="1" text-anchor="start">POSTGRESQL</text>
+<text x="445" y="385" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">Raw tables</text>
+<text x="445" y="421" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">Psycopg COPY into 9 tables</text>
+<text x="445" y="449" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">Reruns check for changes.</text>
+<rect x="804" y="285" width="332" height="190" rx="15" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="824" y="303" width="46" height="46" rx="11" fill="#EBF2FB" stroke="none" stroke-width="1.5"/>
+<g transform="translate(832 311)">
+<path d="M1 7L15 1L29 7L15 13Z M1 15L15 21L29 15 M1 23L15 29L29 23" fill="none" stroke="#244974" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="884" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#244974" letter-spacing="1" text-anchor="start">POSTGRESQL</text>
+<text x="825" y="385" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">Staging views</text>
+<text x="825" y="421" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">9 views standardize types</text>
+<text x="825" y="449" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">and convert BRL to cents.</text>
+<rect x="1184" y="285" width="332" height="190" rx="15" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="1204" y="303" width="46" height="46" rx="11" fill="#EBF2FB" stroke="none" stroke-width="1.5"/>
+<g transform="translate(1212 311)">
+<path d="M2 2H12V12H2Z M18 2H28V12H18Z M2 18H12V28H2Z M18 18H28V28H18Z" fill="none" stroke="#244974" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1264" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#244974" letter-spacing="1" text-anchor="start">POSTGRESQL</text>
+<text x="1205" y="385" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">Warehouse</text>
+<text x="1205" y="421" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">4 dimensions and 4 fact tables</text>
+<text x="1205" y="449" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">retain item and payment detail.</text>
+<path d="M210 476V531" fill="none" stroke="#08786D" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr1)" stroke-dasharray="7 7"/>
+<path d="M1350 476V531" fill="none" stroke="#244974" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr0)"/>
+<path d="M440 648H498" fill="none" stroke="#08786D" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr1)" stroke-dasharray="7 7"/>
+<path d="M1118 648H1060" fill="none" stroke="#08786D" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr1)" stroke-dasharray="7 7"/>
+<rect x="44" y="537" width="394" height="224" rx="15" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="64" y="555" width="46" height="46" rx="11" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<g transform="translate(72 563)">
+<path d="M2 7C2 0 28 0 28 7V23C28 30 2 30 2 23Z M2 7C2 14 28 14 28 7 M2 15C2 22 28 22 28 15" fill="none" stroke="#08786D" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="124" y="584" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#08786D" letter-spacing="1" text-anchor="start">INDEPENDENT CHECK</text>
+<text x="65" y="637" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">SQLite reference</text>
+<text x="65" y="673" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">Rebuild from orders, item lines</text>
+<text x="65" y="701" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">and payments in a temporary</text>
+<text x="65" y="729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">database for each run.</text>
+<rect x="504" y="537" width="550" height="224" rx="15" fill="#172B4D" stroke="#172B4D" stroke-width="1.5"/>
+<rect x="524" y="555" width="46" height="46" rx="11" fill="#294666" stroke="none" stroke-width="1.5"/>
+<g transform="translate(532 563)">
+<path d="M15 1L27 6V15Q27 24 15 29Q3 24 3 15V6Z M9 14L13 18L21 10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="584" y="584" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" letter-spacing="1" text-anchor="start">QUALITY CHECKS</text>
+<text x="525" y="637" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF" letter-spacing="0" text-anchor="start">Reconcile each order</text>
+<text x="525" y="673" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#E2ECF5" letter-spacing="0" text-anchor="start">Compare 16 fields across 99,441 orders,</text>
+<text x="525" y="701" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#E2ECF5" letter-spacing="0" text-anchor="start">then check 10 KPIs, 22 months and 5 item</text>
+<text x="525" y="729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#E2ECF5" letter-spacing="0" text-anchor="start">groups. A failed check stops the run.</text>
+<rect x="1120" y="537" width="396" height="224" rx="15" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="1140" y="555" width="46" height="46" rx="11" fill="#EBF2FB" stroke="none" stroke-width="1.5"/>
+<g transform="translate(1148 563)">
+<path d="M2 3H28V27H2Z M2 11H28 M2 19H28 M12 11V27" fill="none" stroke="#244974" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1200" y="584" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#244974" letter-spacing="1" text-anchor="start">POSTGRESQL</text>
+<text x="1141" y="637" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">Reporting mart</text>
+<text x="1141" y="673" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">mart.order_reconciliation</text>
+<text x="1141" y="701" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">has one row per order. Three</text>
+<text x="1141" y="729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">views summarize the results.</text>
+<path d="M779 762V811" fill="none" stroke="#08786D" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr1)"/>
+<path d="M1318 762V811" fill="none" stroke="#244974" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr0)"/>
+<rect x="44" y="817" width="394" height="190" rx="15" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="64" y="835" width="46" height="46" rx="11" fill="#FFF0E3" stroke="none" stroke-width="1.5"/>
+<g transform="translate(72 843)">
+<path d="M6 5V25M6 20Q24 20 24 6" fill="none" stroke="#B14A11" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="6" cy="5" r="3" fill="#FFFFFF" stroke="#B14A11" stroke-width="2.4"/>
+<circle cx="6" cy="25" r="3" fill="#FFFFFF" stroke="#B14A11" stroke-width="2.4"/>
+<circle cx="24" cy="6" r="3" fill="#FFFFFF" stroke="#B14A11" stroke-width="2.4"/>
+</g>
+<text x="124" y="864" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#B14A11" letter-spacing="1" text-anchor="start">SEPARATE CI WORKFLOW</text>
+<text x="65" y="917" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">GitHub Actions</text>
+<text x="65" y="953" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">Pushes and pull requests run</text>
+<text x="65" y="981" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">unit tests and the SQLite demo.</text>
+<rect x="504" y="817" width="550" height="190" rx="15" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="524" y="835" width="46" height="46" rx="11" fill="#E3F5F1" stroke="none" stroke-width="1.5"/>
+<g transform="translate(532 843)">
+<path d="M10 7L2 15L10 23 M20 7L28 15L20 23 M18 2L12 28" fill="none" stroke="#08786D" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="584" y="864" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#08786D" letter-spacing="1" text-anchor="start">AFTER CHECKS PASS</text>
+<text x="525" y="917" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">SQL business analysis</text>
+<text x="525" y="953" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">10 read-only queries examine join inflation,</text>
+<text x="525" y="981" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">payment gaps and affected orders.</text>
+<rect x="1120" y="817" width="396" height="190" rx="15" fill="#FFFFFF" stroke="#CEDEEA" stroke-width="1.5"/>
+<rect x="1140" y="835" width="46" height="46" rx="11" fill="#EBF2FB" stroke="none" stroke-width="1.5"/>
+<g transform="translate(1148 843)">
+<path d="M2 28V17H8V28Z M12 28V10H18V28Z M22 28V2H28V28Z" fill="none" stroke="#244974" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1200" y="864" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#244974" letter-spacing="1" text-anchor="start">MANUAL REFRESH</text>
+<text x="1141" y="917" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#172B4D" letter-spacing="0" text-anchor="start">Power BI Desktop</text>
+<text x="1141" y="953" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">Import the order view and</text>
+<text x="1141" y="981" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#49617B" letter-spacing="0" text-anchor="start">refresh all three report pages.</text>
+</svg>
